@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 3.16)
+project(dsa_visualizer_cpp LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+if(MSVC)
+    add_compile_options(/W4 /utf-8)
+else()
+    add_compile_options(-Wall -Wextra)
+endif()
+
+add_executable(knapsack         labs/01-knapsack/knapsack.cpp)
+add_executable(n_queens         labs/04-n-queens/n_queens.cpp)
+add_executable(josephus         labs/05-josephus/josephus.cpp)
+add_executable(course_scheduler labs/06-course-scheduler/course_scheduler.cpp)
+add_executable(bst_avl          labs/07-bst-avl/bst_avl.cpp)
+add_executable(sparse_poly      labs/10-sparse-poly/sparse_poly.cpp)
+add_executable(huffman_codec    labs/11-huffman-codec/huffman_codec.cpp)
+add_executable(maze_dfs         labs/13-maze-dfs/maze_dfs.cpp)

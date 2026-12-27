@@ -1,0 +1,28 @@
+name: Build & Test C++17 Labs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check toolchain
+        run: |
+          g++ --version
+          cmake --version
+          python3 --version
+
+      - name: Verify CMake build
+        run: |
+          cmake -S . -B build-cmake -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-cmake -j
+
+      - name: Compile with -Werror and run full regression tests
+        run: python3 scripts/run_tests.py --werror

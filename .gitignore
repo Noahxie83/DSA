@@ -1,0 +1,16 @@
+build/
+*.exe
+*.out
+*.o
+*.obj
+*.pdb
+*.dSYM/
+*.huf
+*.dec
+output*.txt
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,26 @@
+huffman coding is used to send messages through a slow channel.
+the sender counts how many times each letter appears in the message,
+then builds a tree from the two smallest weights again and again until one root is left.
+letters that appear many times stay near the root and get short codes,
+letters that appear only a few times sink to the bottom and get long codes.
+
+the station at the north gate sends a test message to the station at the east gate:
+see the sea, see the tree, see the bee near the sea tree.
+eeeeeeee tttttttt aaaaaaaa eeeeeeee tttttttt eeeeeeee
+the east gate station reads the bits one at a time, starts at the root,
+goes left when the bit is zero and goes right when the bit is one.
+when it meets a leaf it writes the letter and goes back to the root.
+no code is the prefix of another code, so there is no need for a separator.
+
+at the end the east gate station has the same message as the north gate station,
+the same letters, the same spaces, the same lines, and not a single bit is lost.
+the message is shorter on the way, so the channel is free for the next message.
+
+the west gate station asks why the short codes go to the letters that are used the most.
+the answer is easy: a letter that is sent a hundred times with three bits costs three hundred bits,
+the same letter with eight bits costs eight hundred bits, and the rest is saved time.
+a letter that is sent one time can take nine or ten bits and it does not matter at all.
+so the total length of the message is the sum of the weight times the depth of each leaf,
+and the huffman tree is the tree that makes this sum the smallest.
+
+test test test, one two three, one two three, end of the test message.
